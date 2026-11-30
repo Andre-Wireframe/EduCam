@@ -23,10 +23,13 @@
                 <input type="password" name="password2" id="password2" required><br>
 
                 <div class="case">
-                    <label for="pl" class="label-check">He leído y acepto la politica de privacidad</label>
+                    <label for="show">Mostrar Contraseñas</label>
+                    <input type="checkbox" id="show" name="show">
+                </div>
+                <div class="case">
+                    <label for="pl" class="label-check">He leído y acepto la política de privacidad</label>
                     <input type="checkbox" name="pl" id="pl" required>
                 </div>
-                <br>
                 <div class="case">
                     <label for="ts" class="label-check">He leído y acepto los términos de servicio</label>
                     <input type="checkbox" name="ts" id="ts" required>
@@ -38,10 +41,13 @@
                 </div>
 
                 <div class="case">
-                    <a class="link" href="/templates/singin.html">No tengo cuenta registrarse</a>
+                    <a class="link" href="/templates/login.html">Tengo cuenta iniciar sesión</a>
                 </div>
             </form>
         </div>
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/static/js/singin-login.js"></script>
 </body>
 </html>
