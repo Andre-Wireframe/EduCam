@@ -46,7 +46,8 @@ async function login() {
         body: JSON.stringify({
             "username":username,
             "password":password
-        })
+        }),
+        credentials: "include"
     });
 
     const data = await request.json();
@@ -71,7 +72,7 @@ async function login() {
     }
 
     if (status === "success") {
-        Swal.fire({
+        await Swal.fire({
             title: "Inicio de sesión exitoso",
             text: "El inicio de sesión a sido exitoso",
             icon: "success"
@@ -135,7 +136,7 @@ async function singin() {
     }
 
     if (status === "success") {
-        Swal.fire({
+        await Swal.fire({
             title: "Inicio de sesión exitoso",
             text: "El inicio de sesión a sido exitoso ahora puede iniciar sesión",
             icon: "success"

@@ -1,12 +1,8 @@
-const nav_log = document.getElementById("nav-log");
-
-async function logout() {
-    
-}
-
 async function check_login() {
+    const nav_log = document.getElementById("nav-log");
+
     const request = await fetch("http://localhost:3001/check-token", {
-        method: "post",
+        method: "get",
         credentials: "include"
     });
 
@@ -15,19 +11,38 @@ async function check_login() {
 
     if (status === "not-token") {
         nav_log.textContent = "Iniciar Sesión";
-        nav_log.addEventListener("click", (e) => {
-            e.preventDefault();
-            window.location.href = "/templates/login.html";
-        });
         return;
     }
 
     if (status === "success") {
         nav_log.textContent = "Cerrar Sesión";
-        nav_log.addEventListener("click", (e) => {
-            e.preventDefault();
-            const request = await fetch("http://localhost:3001/logout");
-        });
-        return;
     }
 }
+
+async function log_action() {
+    const nav_log = document.getElementById("nav-log");
+
+    if (nav_log.textContent === "Iniciar Sesión") {
+        window.location.href = "/templates/login.html";
+    }
+    else {
+        const request = await fetch("http://localhost:3001/logout", {
+            method: "post",
+            credentials: "include"
+        });
+
+        const data = await request.json();
+        const status = await data.status;
+
+        if (status === "success") {
+            await Swal.fire({
+                title: "Sesión Terminada",
+                text: "La sesión a sido terminada con éxito",
+                icon: "success"
+            });
+            window.location.href = "/index.html"
+        }
+    }
+}
+
+check_login();

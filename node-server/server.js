@@ -5,14 +5,17 @@ import cors from "cors";
 import { createClient } from "@supabase/supabase-js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
-import cookie_p from "cookie-parser";
+import cookieParser from "cookie-parser";
 
 const SECRET_KEY=process.env.APP_SECRET_KEY;
 
 const app = express();
 app.use(express.json());
-app.use(cors());
-app.use(cookie_p());
+app.use(cors({
+    origin: 'http://localhost:3030', //cambiar en producción
+    credentials: true
+}));
+app.use(cookieParser());
 
 const gemini = new GoogleGenAI({});
 const system = `
@@ -93,7 +96,7 @@ app.post("/login", async (request, response) => {
         return;
     }
 
-    if (!bcrypt.compare(data_req.password, data.password)) {
+    if (! await bcrypt.compare(data_req.password, data.password)) {
         response.status(500).json({
             "status":"bad-password"
         });
@@ -101,7 +104,7 @@ app.post("/login", async (request, response) => {
     }
 
     const log_token = jwt.sign({
-        user:data_req.user
+        user:data.user
     }, SECRET_KEY, {"expiresIn": "1h"});
 
     response.cookie("access_token", log_token, {
@@ -116,11 +119,11 @@ app.post("/login", async (request, response) => {
     });
 });
 
-app.post("/check-token", (request, response) => {
+app.get("/check-token", (request, response) => {
     const token = request.cookies.access_token;
 
     if (!token) {
-        response.status(401).json({
+        response.status(500).json({
             "status":"not-token"
         });
         return;

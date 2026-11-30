@@ -76,6 +76,7 @@ html {
     align-items: center;
     margin-right: 20px;
     list-style: none;
+    cursor: pointer;
 }
 
 .nav-item a {
