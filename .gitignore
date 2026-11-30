@@ -1,3 +1,5 @@
+.env
 env
 package-lock.json
 node_modules
+enviroment.env

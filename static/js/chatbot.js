@@ -17,6 +17,16 @@ async function make_promp() {
     burble_user.innerText = promp;
     chat_container.appendChild(burble_user);
 
+    Swal.fire({
+        title: 'Cargando...',
+        text: 'Realizando petición',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+
     const request = await fetch("http://localhost:3001/promp", {
         method:"post",
         headers:{"Content-Type":"application/json"},
@@ -36,6 +46,8 @@ async function make_promp() {
         });
         return;
     }
+
+    Swal.close();
 
     const burble_bot = document.createElement("div");
     burble_bot.className = "burble bot";

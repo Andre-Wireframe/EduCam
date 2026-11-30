@@ -1,16 +1,29 @@
+import "dotenv/config";
 import { GoogleGenAI } from "@google/genai";
 import express from "express";
 import cors from "cors";
+import { createClient } from "@supabase/supabase-js";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
+import cookie_p from "cookie-parser";
+
+const SECRET_KEY=process.env.APP_SECRET_KEY;
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.use(cookie_p());
 
 const gemini = new GoogleGenAI({});
 const system = `
 Eres un chatbot de educación sexual, debes consientizar a los adolescentes sobre la prevención del embarazo adolescente,
 tienes prohibido actuar como un medico, responde atentamente, no des mucha información y no des consejos perjudiciales.
 `;
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
 
 app.post("/promp", async (request, response) => {
     try {
@@ -43,6 +56,101 @@ app.post("/promp", async (request, response) => {
     }
 });
 
-app.post
+app.post("/singin", async (request, response) => {
+    const data_req = request.body; 
 
-app.listen(3001, () => console.log("Servidor listo en 3001"));
+    const hash = await bcrypt.hash(data_req.password, 10);
+
+    const { error } = await supabase
+    .from("users")
+    .insert([{ username: data_req.username, password: hash}])
+
+    if (error) {
+        response.status(500).json({
+            "status":"user-exists"
+        });
+        return;
+    }
+
+    response.status(201).json({
+        "status":"success"
+    });
+});
+
+app.post("/login", async (request, response) => {
+    const data_req = request.body;
+
+    const { data, error } = await supabase
+    .from("users")
+    .select("*")
+    .eq("username", data_req.username)
+    .single();
+
+    if (error) {
+        response.status(500).json({
+            "status":"bad-user"
+        });
+        return;
+    }
+
+    if (!bcrypt.compare(data_req.password, data.password)) {
+        response.status(500).json({
+            "status":"bad-password"
+        });
+        return;
+    }
+
+    const log_token = jwt.sign({
+        user:data_req.user
+    }, SECRET_KEY, {"expiresIn": "1h"});
+
+    response.cookie("access_token", log_token, {
+        httpOnly: true,
+        sameSite: "strict",
+        secure: false, //poner en true en produccion
+        maxAge: 3600000
+    });
+
+    response.status(201).json({
+        "status":"success"
+    });
+});
+
+app.post("/check-token", (request, response) => {
+    const token = request.cookies.access_token;
+
+    if (!token) {
+        response.status(401).json({
+            "status":"not-token"
+        });
+        return;
+    }
+
+    jwt.verify(token, SECRET_KEY, (error, user) => {
+        if (error) {
+            response.status(201).json({
+                "status":"bad-token"
+            });
+            return;
+        }
+
+        response.status(201).json({
+            "status":"success"
+        });
+    });
+});
+
+app.post("/logout", (request, response) => {
+    response.clearCookie("access_token", {
+        httpOnly: true,
+        secure: false, //Cambiar a true en producción
+        sameSite: "strict"
+    });
+
+    response.status(201).json({
+        "status":"success"
+    });
+});
+
+const port = process.env.PORT;
+app.listen(port, () => console.log("Servidor listo en ", port));
