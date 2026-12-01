@@ -29,6 +29,23 @@ const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 export const supabase = createClient(supabaseUrl, supabaseKey);
 
 app.post("/promp", async (request, response) => {
+    const token = request.cookies.access_token;
+
+    if (!token) {
+        response.status(500).json({
+            "status":"not-token"
+        });
+        return;
+    }
+
+    jwt.verify(token, SECRET_KEY, (error, user) => {
+        if (error) {
+            response.status(201).json({
+                "status":"bad-token"
+            });
+            return;
+        }
+    });
     try {
         const data = request.body;
         const chat_response = await gemini.interactions.create({

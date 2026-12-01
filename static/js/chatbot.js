@@ -1,4 +1,21 @@
 async function make_promp() {
+    const check = await fetch("http://localhost:3001/check-token", {
+        method: "get",
+        credentials: "include"
+    });
+
+    const c_data = await check.json();
+    const c_status = await c_data.status;
+
+    if (c_status != "success") {
+        Swal.fire({
+            title: "Fuera de sesión",
+            text: "Para usar el chatbot se requiere iniciar sesión",
+            icon: "error"
+        });
+        return; 
+    }
+
     const promp = document.getElementById("input").value;
 
     if (promp === "") { 
@@ -17,6 +34,8 @@ async function make_promp() {
     burble_user.innerText = promp;
     chat_container.appendChild(burble_user);
 
+    document.getElementById("input").value = "";
+
     Swal.fire({
         title: 'Cargando...',
         text: 'Realizando petición',
@@ -32,11 +51,11 @@ async function make_promp() {
         headers:{"Content-Type":"application/json"},
         body: JSON.stringify({
             "promp":promp
-        })
+        }),
+        credentials: "include"
     });
 
     const data = await request.json();
-    console.log(data);
 
     if (data.status === 0) {
         Swal.fire({
