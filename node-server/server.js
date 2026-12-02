@@ -8,6 +8,7 @@ import bcrypt from "bcrypt";
 import cookieParser from "cookie-parser";
 import multer from "multer";
 import path from "path";
+import fs from "fs/promises";
 
 const SECRET_KEY=process.env.APP_SECRET_KEY;
 
@@ -202,7 +203,14 @@ app.get("/blog", async (request, response) => {
 
     if (token) {
         jwt.verify(token, SECRET_KEY, async (error, decoded) => {
-            if (!error && decoded.type) {
+            if (error) {
+                response.status(500).json({
+                    "status":0
+                });
+                return;
+            }
+
+            if (decoded.type) {
                 const { data, error } = await supabase
                 .from("blog")
                 .select("*")
@@ -220,7 +228,24 @@ app.get("/blog", async (request, response) => {
                     "user":decoded.user,
                     "data":data
                 });
+                return;
             }
+
+            const { data, error: error_db } = await supabase
+            .from("blog")
+            .select("*");
+
+            if (error_db) {
+                response.status(500).json({
+                    "status":0
+                });
+                return;
+            }
+
+            response.status(201).json({
+                "status":1,
+                "data":data
+            });
         });
         return;
     }
@@ -236,7 +261,10 @@ app.get("/blog", async (request, response) => {
         return;
     }
 
-    response.status(201).json(data);
+    response.status(201).json({
+        "status":1,
+        "data":data
+    });
 });
 
 app.post("/add-blog", multerUpload.single("img"), async (request, response) => {
@@ -274,7 +302,57 @@ app.post("/add-blog", multerUpload.single("img"), async (request, response) => {
     response.status(201).json({
         "status":1
     });
-}); 
+});
+
+app.post("/eliminar", async(request, response) => {
+    const token = request.cookies.access_token;
+
+    if (!token) {
+        response.status(500).json({
+            "status":"not-token"
+        });
+        return;
+    }
+
+    jwt.verify(token, SECRET_KEY, async (error, decoded) => {
+        if (error) {
+            response.status(201).json({
+                "status":"bad-token"
+            });
+            return;
+        }
+
+        if (!decoded.type) {
+            response.status(500).json({
+                "status":0
+            });
+            return;
+        }
+
+        const data = request.body;
+        const id = data.id;
+        const route = data.route;
+
+        const { error: error_db } = await supabase
+        .from("blog")
+        .delete()
+        .eq("id", id);
+
+        if (error_db) {
+            response.status(500).json({
+                "status":0
+            });
+            console.log(error_db);
+            return;
+        }
+
+        await fs.rm(`./uploads/${route}`, { force:true });
+
+        response.status(201).json({
+            "status":1
+        });
+    });
+});
 
 const port = process.env.PORT;
 app.listen(port, () => console.log("Servidor listo en ", port));

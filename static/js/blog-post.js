@@ -35,9 +35,11 @@ async function blog_post() {
         });
     }
 
-    Swal.fire({
+    await Swal.fire({
         title: "Exito",
         text: "La entrada ha sido registrada correctamente",
         icon: "success"
     });
+
+    window.location.href = "/templates/blog.html";
 }

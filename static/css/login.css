@@ -60,4 +60,15 @@ input[type="checkbox"] {
     margin-top: 15px;
 }
 
+textarea {
+    width: 100%;
+    border-radius: 10px;
+    padding: 7px;
+    border: 2px solid var(--elementos);
+    color: var(--elementos);
+    font-size: 22px;
+    margin-bottom: 20px;
+    height: 150px;
+}
+
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */
