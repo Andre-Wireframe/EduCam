@@ -18,5 +18,3 @@ services:
     command: sh -c "npm install && node server.js"
     env_file:
       - ./.env
-
-#Cuando esto quede los fetchs van solo fetch("/api/path");
