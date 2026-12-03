@@ -48,4 +48,58 @@ small {
     font-weight: 600;
 }
 
+@media (max-width: 900px) {
+    .publicaciones {
+        width: 85%;
+        padding: 90px 0;
+    }
+
+    .publicacion {
+        padding: 45px 20px;
+        margin: 35px 0;
+    }
+
+    .blog-img,
+    .publicacion p,
+    small {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    small {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .publicaciones {
+        width: 92%;
+        padding: 60px 0;
+    }
+
+    h4 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    .publicacion {
+        padding: 28px 16px;
+        margin: 24px 0;
+        border-radius: 14px;
+    }
+
+    .publicacion p {
+        margin-top: 25px;
+        text-align: left;
+    }
+
+    .blog-img {
+        height: auto;
+    }
+
+    small {
+        font-size: 16px;
+    }
+}
+
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */

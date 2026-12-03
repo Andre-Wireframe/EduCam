@@ -71,4 +71,47 @@ textarea {
     height: 150px;
 }
 
+@media (max-width: 600px) {
+    .form-box {
+        min-height: 100vh;
+        padding: 20px 14px;
+    }
+
+    form {
+        width: 100%;
+        max-width: 460px;
+        padding: 26px 20px;
+    }
+
+    input,
+    textarea {
+        font-size: 18px;
+    }
+
+    label {
+        font-size: 18px;
+    }
+
+    .buttons {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .buttons .button-underline {
+        flex: 1 1 40%;
+        text-align: center;
+        font-size: 17px;
+        padding: 10px;
+    }
+
+    input[type="checkbox"] {
+        transform: scale(1.5);
+    }
+
+    .link {
+        font-size: 17px;
+        text-align: center;
+    }
+}
+
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */

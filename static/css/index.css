@@ -72,4 +72,119 @@
     margin-bottom: 20px;
 }
 
+@media (max-width: 900px) {
+    .index-nav {
+        top: 105px;
+        max-width: calc(100% - 30px);
+        margin: 18px 15px 0;
+    }
+
+    .index-nav .nav-items {
+        gap: 4px;
+    }
+
+    .text-generic,
+    .anticonceptivos {
+        width: 85%;
+    }
+
+    .text-generic {
+        padding: 90px 0;
+    }
+
+    .text-generic .container {
+        text-align: left;
+    }
+
+    .que-img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .carrusel-img {
+        height: 90px;
+        margin: 0 16px;
+    }
+
+    .marques h3 {
+        font-size: 32px;
+    }
+
+    .anticonceptivos {
+        padding: 55px 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .index-nav {
+        top: 130px;
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 14px 12px 0;
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+    .index-nav .nav-items {
+        gap: 0;
+    }
+
+    .index-nav .nav-item {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+
+    .index-nav .nav-item a {
+        font-size: 13px;
+    }
+
+    .text-generic,
+    .anticonceptivos {
+        width: 90%;
+    }
+
+    .text-generic {
+        padding: 65px 0;
+        text-align: left;
+    }
+
+    .text-generic h3 {
+        text-align: center;
+    }
+
+    .que-img {
+        margin-bottom: 24px;
+        border-radius: 14px;
+    }
+
+    .marques {
+        padding: 14px 0;
+    }
+
+    .marques h3 {
+        font-size: 25px;
+        margin: 22px 0;
+    }
+
+    .carrusel-img {
+        height: 68px;
+        margin: 0 10px;
+    }
+
+    .anticonceptivos {
+        padding: 40px 0;
+    }
+
+    .anticonceptivos h4 {
+        font-size: 25px;
+        margin-bottom: 14px;
+    }
+
+    .metodo {
+        margin-bottom: 55px;
+        padding-bottom: 20px;
+        text-align: left;
+    }
+}
+
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */

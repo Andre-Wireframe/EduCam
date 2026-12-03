@@ -123,6 +123,114 @@ input:focus {
     border-radius: 20px 20px 0px 20px;
 }
 
+@media (max-width: 900px) {
+    .main {
+        height: calc(100vh - 70px);
+        padding-top: 0;
+        margin-top: 105px;
+    }
+
+    .left-bar {
+        flex: 1.2;
+        padding: 20px 14px;
+    }
+
+    .left-bar li {
+        font-size: 18px;
+        line-height: 1.45;
+        margin-bottom: 18px;
+    }
+
+    .chat-container {
+        padding: 20px;
+    }
+
+    .controls {
+        padding: 20px;
+    }
+
+    .controls input {
+        width: auto;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .main {
+        height: calc(100dvh - 96px);
+        min-height: 0;
+        margin-top: 96px;
+        flex-direction: column;
+    }
+
+    .left-bar {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        max-height: 30vh;
+        padding: 12px 16px;
+        overflow-y: auto;
+    }
+
+    .left-bar h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .left-bar li {
+        font-size: 14px;
+        line-height: 1.35;
+        margin-bottom: 8px;
+    }
+
+    .left-bar small {
+        display: block;
+        margin: 8px 0 0;
+        font-size: 12px;
+    }
+
+    .left-bar .logo {
+        display: none;
+    }
+
+    .chat {
+        flex: 1;
+        min-height: 0;
+        border-left: 0;
+        border-top: 3px solid var(--elementos);
+    }
+
+    .chat-container {
+        min-height: 0;
+        padding: 14px;
+    }
+
+    .burble {
+        max-width: 85%;
+        padding: 11px 12px;
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    .controls {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .controls input {
+        width: auto;
+        margin-right: 0;
+        padding: 9px 13px;
+        font-size: 16px;
+    }
+
+    .chat-button {
+        flex: 0 0 auto;
+        font-size: 20px;
+        padding: 8px;
+    }
+}
 
 
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */

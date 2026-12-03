@@ -12,9 +12,37 @@
     border-bottom: 3px solid var(--elementos);
 }
 
-img {
+.desarrollador img {
     border-radius: 20px;
     margin-bottom: 30px;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .desarrolladores {
+        width: 85%;
+        margin: 120px 0 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .desarrolladores {
+        width: 90%;
+        margin: 130px 0 50px;
+    }
+
+    .desarrollador {
+        padding-bottom: 18px;
+    }
+
+    .desarrollador h3 {
+        font-size: 26px;
+    }
+
+    .desarrollador img {
+        margin-bottom: 18px;
+    }
 }
 
 /* 01000001 01101110 01100100 01110010 01100101 00101101 01110111 01101001 01110010 01100101 01100110 01110010 01100001 01101101 01100101 */
