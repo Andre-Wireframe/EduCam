@@ -18,7 +18,8 @@ async function blog_post() {
     formData.append("content", content);
     formData.append("img", img.files[0]);
 
-    const request = await fetch("http://localhost:3001/add-blog", {
+    //http://localhost:3001/add-blog
+    const request = await fetch("/api/add-blog", {
         method: "post",
         credentials: "include",
         body: formData

@@ -1,7 +1,8 @@
 async function check_login() {
     const nav_log = document.getElementById("nav-log");
 
-    const request = await fetch("http://localhost:3001/check-token", {
+    //http://localhost:3001/check-token
+    const request = await fetch("/api/check-token", {
         method: "get",
         credentials: "include"
     });
@@ -26,7 +27,8 @@ async function log_action() {
         window.location.href = "/templates/login.html";
     }
     else {
-        const request = await fetch("http://localhost:3001/logout", {
+        //http://localhost:3001/logout
+        const request = await fetch("/api/logout", {
             method: "post",
             credentials: "include"
         });

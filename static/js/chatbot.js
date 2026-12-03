@@ -1,5 +1,6 @@
 async function make_promp() {
-    const check = await fetch("http://localhost:3001/check-token", {
+    //http://localhost:3001/check-token
+    const check = await fetch("/api/check-token", {
         method: "get",
         credentials: "include"
     });
@@ -46,7 +47,8 @@ async function make_promp() {
         }
     });
 
-    const request = await fetch("http://localhost:3001/promp", {
+    //http://localhost:3001/promp
+    const request = await fetch("/api/promp", {
         method:"post",
         headers:{"Content-Type":"application/json"},
         body: JSON.stringify({

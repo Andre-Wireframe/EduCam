@@ -13,7 +13,7 @@ async function render(admin, data) {
         if (admin) {
             div.innerHTML = `
                 <h4>${e.title}</h4>
-                <img class="blog-img" src="/node-server/uploads/${e.image}" alt="${e.title}">
+                <img class="blog-img" src="/uploads/${e.image}" alt="${e.title}">
                 <p>
                     ${e.content}
                 </p>
@@ -24,7 +24,7 @@ async function render(admin, data) {
         else {
             div.innerHTML = `
                 <h4>${e.title}</h4>
-                <img class="blog-img" src="/node-server/uploads/${e.image}" alt="${e.title}">
+                <img class="blog-img" src="/uploads/${e.image}" alt="${e.title}">
                 <p>
                     ${e.content}
                 </p>
@@ -37,7 +37,8 @@ async function render(admin, data) {
 }
 
 async function blog() {
-    const request = await fetch("http://localhost:3001/blog", {
+    //http://localhost:3001/blog
+    const request = await fetch("/api/blog", {
         method: "get",
         credentials: "include"
     });
@@ -62,7 +63,8 @@ async function blog() {
 }
 
 async function delete_post(id, route) {
-    const request = await fetch("http://localhost:3001/eliminar", {
+    //http://localhost:3001/eliminar
+    const request = await fetch("/api/eliminar", {
         method:"post",
         credentials:"include",
         headers:{"Content-Type":"application/json"},

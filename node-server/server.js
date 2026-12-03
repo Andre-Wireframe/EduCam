@@ -213,8 +213,7 @@ app.get("/blog", async (request, response) => {
             if (decoded.type) {
                 const { data, error } = await supabase
                 .from("blog")
-                .select("*")
-                .eq("user", decoded.user);
+                .select("*");
 
                 if(error) {
                     response.status(500).json({
