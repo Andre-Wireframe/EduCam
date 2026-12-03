@@ -63,6 +63,16 @@ async function blog() {
 }
 
 async function delete_post(id, route) {
+    Swal.fire({
+        title: 'Cargando...',
+        text: 'Realizando petición',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+
     //http://localhost:3001/eliminar
     const request = await fetch("/api/eliminar", {
         method:"post",
