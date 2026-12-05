@@ -63,6 +63,19 @@ async function blog() {
 }
 
 async function delete_post(id, route) {
+    const quest = await Swal.fire({
+        title: "Seguro que deseas eliminar",
+        text: "Se eliminara para siempre, mucho tiempo",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Si, continuar",
+        cancelButtonText: "Cancelar"
+    });
+
+    if (!quest.isConfirmed) {
+        return;
+    }
+
     Swal.fire({
         title: 'Cargando...',
         text: 'Realizando petición',
